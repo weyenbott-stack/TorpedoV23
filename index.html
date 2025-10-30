@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GARIL#ATTACKER - Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c, #1a1a2e);
+            color: #fff;
+            min-height: 100vh;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            padding: 20px;
+        }
+
+        .app-container {
+            display: none;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff6b6b;
+        }
+
+        .app-title {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: #ff6b6b;
+            text-shadow: 0 0 10px rgba(255, 107, 107, 0.7);
+        }
+
+        .app-subtitle {
+            color: #4ecdc4;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .buy-access {
+            background: linear-gradient(135deg, #ff6b6b, #ff5252);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .buy-access:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.7);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .menu-item {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #4ecdc4;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 120px;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            background: rgba(0, 0, 0, 0.7);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+            border-color: #ff6b6b;
+        }
+
+        .menu-item i {
+            font-size: 2rem;
+            margin-bottom: 10px;
+            color: #4ecdc4;
+        }
+
+        .menu-item:hover i {
+            color: #ff6b6b;
+        }
+
+        .menu-item h3 {
+            color: #fff;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+
+        .menu-item p {
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        .telegram-channel {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            border: 1px solid #4ecdc4;
+        }
+
+        .telegram-channel a {
+            color: #4ecdc4;
+            text-decoration: none;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .telegram-channel a:hover {
+            color: #ff6b6b;
+        }
+
+        .server-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 12px;
+            padding: 15px;
+            text-align: center;
+            flex: 1;
+            margin: 0 8px;
+            border: 1px solid #4ecdc4;
+        }
+
+        .stat-card h3 {
+            color: #ff9e7d;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+
+        .stat-card p {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #4ecdc4;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 25px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff6b6b;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #4ecdc4;
+            padding-bottom: 10px;
+        }
+
+        .modal-header h2 {
+            color: #ff6b6b;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-btn:hover {
+            color: #ff6b6b;
+            transform: scale(1.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #4ecdc4;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #4ecdc4;
+            background: rgba(0, 0, 0, 0.3);
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #ff6b6b, #ff5252);
+            color: white;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #ff5252, #ff3d3d);
+            box-shadow: 0 0 15px rgba(255, 107, 107, 0.5);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #4ecdc4, #3db8af);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #3db8af, #2da59c);
+            box-shadow: 0 0 15px rgba(78, 205, 196, 0.5);
+        }
+
+        .chat-container {
+            height: 300px;
+            overflow-y: auto;
+            border: 1px solid #4ecdc4;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 15px;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .chat-message {
+            margin-bottom: 15px;
+            padding: 10px;
+            border-radius: 8px;
+            max-width: 80%;
+        }
+
+        .user-message {
+            background: rgba(76, 175, 80, 0.3);
+            margin-left: auto;
+            border: 1px solid rgba(76, 175, 80, 0.5);
+        }
+
+        .bot-message {
+            background: rgba(33, 150, 243, 0.3);
+            border: 1px solid rgba(33, 150, 243, 0.5);
+        }
+
+        .profile-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            z-index: 1000;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .profile-content {
+            background: #1a1a2e;
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            border: 1px solid #ff6b6b;
+        }
+
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 3rem;
+            border: 3px solid #4ecdc4;
+        }
+
+        .profile-info {
+            margin-bottom: 20px;
+        }
+
+        .profile-info h2 {
+            color: #ff6b6b;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: #4ecdc4;
+            margin-bottom: 5px;
+        }
+
+        .music-player {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .audio-player {
+            width: 100%;
+            margin-top: 15px;
+            border-radius: 8px;
+        }
+
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff6b6b;
+            display: none;
+            z-index: 2000;
+            max-width: 300px;
+        }
+
+        .login-form {
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #ff6b6b;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #ff6b6b;
+            font-size: 2rem;
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            text-align: center;
+            margin-top: 15px;
+            display: none;
+        }
+
+        .admin-info {
+            text-align: center;
+            margin-top: 20px;
+            color: #4ecdc4;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .menu-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .server-stats {
+                flex-direction: column;
+            }
+            
+            .stat-card {
+                margin: 8px 0;
+            }
+            
+            .app-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div class="login-container" id="loginScreen">
+        <div class="login-form">
+            <h1 class="login-title">𝐆𝐀𝐑𝐈𝐋#𝐀𝐓𝐓𝐀𝐂𝐊𝐄𝐑</h1>
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" class="form-control" placeholder="Masukkan username">
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" class="form-control" placeholder="Masukkan password">
+            </div>
+            <button class="btn btn-primary" id="loginBtn">Login</button>
+            <div class="error-message" id="loginError">Username atau password salah!</div>
+            <div class="admin-info">
+                Hanya admin yang dapat membuat akun: <a href="https://t.me/GarielGeri" style="color: #ff6b6b;">@GarielGeri</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="container app-container" id="appContainer">
+        <div class="header">
+            <h1 class="app-title">𝐆𝐀𝐑𝐈𝐋#𝐀𝐓𝐓𝐀𝐂𝐊𝐄𝐑</h1>
+            <p class="app-subtitle">SILENT HUNTER APPS</p>
+            <button class="buy-access">Buy Access</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-item" id="attackBtn">
+                <i class="fas fa-bomb"></i>
+                <h3>ATTACK</h3>
+                <p>Luncurkan serangan</p>
+            </div>
+            <div class="menu-item" id="musikBtn">
+                <i class="fas fa-music"></i>
+                <h3>MUSIK</h3>
+                <p>Putar musik</p>
+            </div>
+            <div class="menu-item" id="cekIpBtn">
+                <i class="fas fa-search"></i>
+                <h3>CEK IP</h3>
+                <p>Cek ID Telegram</p>
+            </div>
+            <div class="menu-item" id="youtubeBtn">
+                <i class="fab fa-youtube"></i>
+                <h3>YOUTUBE</h3>
+                <p>Akses YouTube</p>
+            </div>
+            <div class="menu-item" id="chatAiBtn">
+                <i class="fas fa-robot"></i>
+                <h3>CHAT AI</h3>
+                <p>Chat dengan AI</p>
+            </div>
+            <div class="menu-item" id="profileBtn">
+                <i class="fas fa-user"></i>
+                <h3>PROFILE</h3>
+                <p>Lihat profil</p>
+            </div>
+            <div class="menu-item" id="developerBtn">
+                <i class="fas fa-code"></i>
+                <h3>DEVELOPER</h3>
+                <p>Kontak developer</p>
+            </div>
+            <div class="menu-item" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <h3>LOGOUT</h3>
+                <p>Keluar dari akun</p>
+            </div>
+        </div>
+
+        <div class="telegram-channel">
+            <p><a href="https://t.me/GarielGeri" target="_blank"><i class="fab fa-telegram"></i> Telegram Channel: Join To Get More Info!</a></p>
+        </div>
+
+        <div class="server-stats">
+            <div class="stat-card">
+                <h3>Server Stats</h3>
+                <p id="onlineUsers">24</p>
+            </div>
+            <div class="stat-card">
+                <h3>Online Users</h3>
+                <p id="activeUsers">18</p>
+            </div>
+            <div class="stat-card">
+                <h3>Active Sender</h3>
+                <p id="activeSenders">7</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Attack Modal -->
+    <div class="modal" id="attackModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-bomb"></i> ATTACK</h2>
+                <button class="close-btn" id="closeAttackModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="phoneNumber">Nomor Telepon</label>
+                <input type="text" id="phoneNumber" class="form-control" placeholder="+62xxxxxxxxxxx">
+            </div>
+            <div class="form-group">
+                <label for="attackMode">Mode Attack</label>
+                <select id="attackMode" class="form-control">
+                    <option value="blank">BLANK UI</option>
+                    <option value="delay">DELAY INVISIBLE HARD</option>
+                    <option value="force">FORCLOSE ANDROID</option>
+                </select>
+            </div>
+            <button class="btn btn-primary" id="launchAttack">Launch Attack</button>
+        </div>
+    </div>
+
+    <!-- Musik Modal -->
+    <div class="modal" id="musikModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-music"></i> MUSIK</h2>
+                <button class="close-btn" id="closeMusikModal">&times;</button>
+            </div>
+            <div class="music-player">
+                <p>Putar musik dari tautan berikut:</p>
+                <audio controls class="audio-player">
+                    <source src="https://catbox.to/lm84HfFmErUWFcr/file" type="audio/mpeg">
+                    Browser Anda tidak mendukung pemutar audio.
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cek IP Modal -->
+    <div class="modal" id="cekIpModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-search"></i> CEK IP</h2>
+                <button class="close-btn" id="closeCekIpModal">&times;</button>
+            </div>
+            <div class="form-group">
+                <label for="telegramUsername">Username Telegram</label>
+                <input type="text" id="telegramUsername" class="form-control" placeholder="@username">
+            </div>
+            <button class="btn btn-primary" id="checkIp">Cek IP</button>
+            <div id="ipResult" style="margin-top: 15px; padding: 10px; background: rgba(0,0,0,0.3); border-radius: 8px; display: none;">
+                <h3>Hasil:</h3>
+                <p id="ipResultText"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat AI Modal -->
+    <div class="modal" id="chatAiModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-robot"></i> CHAT AI</h2>
+                <button class="close-btn" id="closeChatAiModal">&times;</button>
+            </div>
+            <div class="chat-container" id="chatContainer">
+                <div class="chat-message bot-message">
+                    <p>Halo! Saya adalah AI asisten GARIL#ATTACKER. Ada yang bisa saya bantu?</p>
+                </div>
+            </div>
+            <div class="form-group">
+                <input type="text" id="userMessage" class="form-control" placeholder="Ketik pesan Anda...">
+            </div>
+            <button class="btn btn-primary" id="sendMessage">Kirim</button>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div class="profile-container" id="profileModal">
+        <div class="profile-content">
+            <div class="profile-pic">
+                <i class="fas fa-user"></i>
+            </div>
+            <div class="profile-info">
+                <h2>User Profile</h2>
+                <p><strong>Username:</strong> <span id="profileUsername">GARIL_USER</span></p>
+                <p><strong>Status:</strong> <span style="color: #ff6b6b;">Premium</span></p>
+                <p><strong>Bergabung:</strong> 15 Oktober 2023</p>
+                <p><strong>Serangan Diluncurkan:</strong> 42</p>
+            </div>
+            <button class="btn btn-secondary" id="closeProfileModal">Tutup</button>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div class="notification" id="notification">
+        <p id="notificationText">Pesan notifikasi</p>
+    </div>
+
+    <script>
+        // Data akun yang valid (dalam implementasi nyata, ini harus disimpan di server)
+        const validAccounts = [
+            { username: "admin", password: "admin123" },
+            { username: "garil", password: "attack2023" },
+            { username: "user", password: "user123" }
+        ];
+
+        // Login System
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('loginError');
+            
+            // Cek apakah akun valid
+            const isValidAccount = validAccounts.some(account => 
+                account.username === username && account.password === password
+            );
+            
+            if (isValidAccount) {
+                // Login berhasil
+                document.getElementById('loginScreen').style.display = 'none';
+                document.getElementById('appContainer').style.display = 'block';
+                document.getElementById('profileUsername').textContent = username;
+                showNotification("Login berhasil! Selamat datang di GARIL#ATTACKER");
+            } else {
+                // Login gagal
+                errorMessage.style.display = 'block';
+                setTimeout(() => {
+                    errorMessage.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Modal Controls
+        document.getElementById('attackBtn').addEventListener('click', function() {
+            document.getElementById('attackModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeAttackModal').addEventListener('click', function() {
+            document.getElementById('attackModal').style.display = 'none';
+        });
+
+        document.getElementById('musikBtn').addEventListener('click', function() {
+            document.getElementById('musikModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeMusikModal').addEventListener('click', function() {
+            document.getElementById('musikModal').style.display = 'none';
+        });
+
+        document.getElementById('cekIpBtn').addEventListener('click', function() {
+            document.getElementById('cekIpModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeCekIpModal').addEventListener('click', function() {
+            document.getElementById('cekIpModal').style.display = 'none';
+        });
+
+        document.getElementById('chatAiBtn').addEventListener('click', function() {
+            document.getElementById('chatAiModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeChatAiModal').addEventListener('click', function() {
+            document.getElementById('chatAiModal').style.display = 'none';
+        });
+
+        document.getElementById('profileBtn').addEventListener('click', function() {
+            document.getElementById('profileModal').style.display = 'flex';
+        });
+
+        document.getElementById('closeProfileModal').addEventListener('click', function() {
+            document.getElementById('profileModal').style.display = 'none';
+        });
+
+        document.getElementById('developerBtn').addEventListener('click', function() {
+            window.open('https://t.me/GarielGeri', '_blank');
+        });
+
+        document.getElementById('youtubeBtn').addEventListener('click', function() {
+            window.open('https://youtube.com', '_blank');
+        });
+
+        document.getElementById('logoutBtn').addEventListener('click', function() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                document.getElementById('appContainer').style.display = 'none';
+                document.getElementById('loginScreen').style.display = 'flex';
+                // Reset form login
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                showNotification("Anda telah logout dari aplikasi");
+            }
+        });
+
+        // Launch Attack
+        document.getElementById('launchAttack').addEventListener('click', function() {
+            const phoneNumber = document.getElementById('phoneNumber').value;
+            const attackMode = document.getElementById('attackMode').value;
+            
+            if (phoneNumber) {
+                showNotification(`Attack diluncurkan ke ${phoneNumber} dengan mode ${attackMode}`);
+                document.getElementById('attackModal').style.display = 'none';
+            } else {
+                showNotification("Masukkan nomor telepon terlebih dahulu!");
+            }
+        });
+
+        // Check IP
+        document.getElementById('checkIp').addEventListener('click', function() {
+            const telegramUsername = document.getElementById('telegramUsername').value;
+            
+            if (telegramUsername) {
+                document.getElementById('ipResult').style.display = 'block';
+                document.getElementById('ipResultText').textContent = `IP untuk ${telegramUsername}: 192.168.1.${Math.floor(Math.random() * 255)}`;
+            } else {
+                showNotification("Masukkan username Telegram terlebih dahulu!");
+            }
+        });
+
+        // Chat AI
+        document.getElementById('sendMessage').addEventListener('click', function() {
+            sendMessage();
+        });
+
+        document.getElementById('userMessage').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        function sendMessage() {
+            const userMessage = document.getElementById('userMessage').value;
+            const chatContainer = document.getElementById('chatContainer');
+            
+            if (userMessage.trim() !== '') {
+                // Tambahkan pesan pengguna
+                const userMessageElement = document.createElement('div');
+                userMessageElement.className = 'chat-message user-message';
+                userMessageElement.innerHTML = `<p>${userMessage}</p>`;
+                chatContainer.appendChild(userMessageElement);
+                
+                // Kosongkan input
+                document.getElementById('userMessage').value = '';
+                
+                // Scroll ke bawah
+                chatContainer.scrollTop = chatContainer.scrollHeight;
+                
+                // Simulasi respons AI
+                setTimeout(function() {
+                    const botResponse = generateBotResponse(userMessage);
+                    const botMessageElement = document.createElement('div');
+                    botMessageElement.className = 'chat-message bot-message';
+                    botMessageElement.innerHTML = `<p>${botResponse}</p>`;
+                    chatContainer.appendChild(botMessageElement);
+                    
+                    // Scroll ke bawah
+                    chatContainer.scrollTop = chatContainer.scrollHeight;
+                }, 1000);
+            }
+        }
+
+        function generateBotResponse(userMessage) {
+            const responses = [
+                "Saya memahami pertanyaan Anda. Ada hal lain yang bisa saya bantu?",
+                "Terima kasih atas pesan Anda. Bagaimana saya bisa membantu Anda hari ini?",
+                "Saya adalah AI asisten GARIL#ATTACKER. Saya di sini untuk membantu Anda.",
+                "Pesan Anda telah diterima. Apakah Anda memerlukan bantuan dengan fitur tertentu?",
+                "Saya mendeteksi pertanyaan Anda. Apakah Anda ingin mengetahui lebih lanjut tentang fitur serangan?",
+                "Hmm, menarik. Bisakah Anda memberikan lebih banyak detail?",
+                "Saya siap membantu Anda dengan aplikasi GARIL#ATTACKER. Apa yang perlu Anda ketahui?"
+            ];
+            
+            return responses[Math.floor(Math.random() * responses.length)];
+        }
+
+        // Update stats secara acak setiap 10 detik
+        setInterval(function() {
+            document.getElementById('onlineUsers').textContent = Math.floor(Math.random() * 20) + 15;
+            document.getElementById('activeUsers').textContent = Math.floor(Math.random() * 15) + 10;
+            document.getElementById('activeSenders').textContent = Math.floor(Math.random() * 8) + 3;
+        }, 10000);
+
+        // Notification function
+        function showNotification(message) {
+            const notification = document.getElementById('notification');
+            const notificationText = document.getElementById('notificationText');
+            
+            notificationText.textContent = message;
+            notification.style.display = 'block';
+            
+            setTimeout(function() {
+                notification.style.display = 'none';
+            }, 3000);
+        }
+
+        // Buy Access button
+        document.querySelector('.buy-access').addEventListener('click', function() {
+            showNotification("Fitur Buy Access sedang dalam pengembangan");
+        });
+    </script>
+</body>
+</html>
